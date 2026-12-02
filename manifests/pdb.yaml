@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: python-flask-cicd
+  labels:
+    app.kubernetes.io/name: python-flask-cicd
+    app.kubernetes.io/part-of: python-flask-cicd-project
+    kubernetes.azure.com/generator: devhub
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: python-flask-cicd
