@@ -75,11 +75,12 @@ jobs:
         run: |
           az acr login -n ${{ env.AZURE_CONTAINER_REGISTRY }}
 
-      # Builds and pushes an image up to your Azure Container Registry
+            # Builds and pushes an image up to your Azure Container Registry
       - name: Build and push image to ACR
-  run: |
-    docker build -t ${{ env.AZURE_CONTAINER_REGISTRY }}.azurecr.io/${{ env.CONTAINER_NAME }}:${{ github.sha }} -f ${{ env.DOCKERFILE_PATH }} ${{ env.BUILD_CONTEXT }}
-    docker push ${{ env.AZURE_CONTAINER_REGISTRY }}.azurecr.io/${{ env.CONTAINER_NAME }}:${{ github.sha }}
+        run: |
+          docker build -t ${{ env.AZURE_CONTAINER_REGISTRY }}.azurecr.io/${{ env.CONTAINER_NAME }}:${{ github.sha }} -f ${{ env.DOCKERFILE_PATH }} ${{ env.BUILD_CONTEXT }}
+          docker push ${{ env.AZURE_CONTAINER_REGISTRY }}.azurecr.io/${{ env.CONTAINER_NAME }}:${{ github.sha }}
+
 
   deploy:
     permissions:
